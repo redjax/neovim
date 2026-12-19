@@ -171,7 +171,7 @@
       "version": "'master'"
     },
     "precognition.nvim": {
-      "rev": "af99323ea0942aac39b65dca2bac7bb1174c010f",
+      "rev": "1b9d115f493ead89612669f4c51e74992205c2e3",
       "src": "https://github.com/tris203/precognition.nvim",
       "version": "'main'"
     },
