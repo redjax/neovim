@@ -11,7 +11,7 @@ FROM rust:1.100@sha256:197e079cca950a0a98a9f397bc58ba4a2f5880904437a92cd43c02bf4
 ## Set BASE_IMAGE to test different distros:
 ##   debian:stable-slim, ubuntu:24.04, fedora:42, archlinux:base
 ## -----------------------------------------------------------
-FROM debian:stable-slim@sha256:cca278b81870b7181a348383880667206bd348c46de2d4aca3db9eb0ca94f873
+FROM debian:stable-slim@sha256:09afc6087a444deec19abd798c3329eb75ced50e45e37455e4fe638ef4bc84db
 
 ENV DEBIAN_FRONTEND=noninteractive
 
