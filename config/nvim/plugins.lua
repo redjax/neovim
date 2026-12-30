@@ -530,19 +530,17 @@ require("blink.cmp").setup({
 
   completion = {
     -- Make tab work predictably where there's a list of suggestions
-    completion = {
-      list = {
-        selection = {
-          preselect = false,
-          auto_insert = true,
-        },
+    list = {
+      selection = {
+        preselect = false,
+        auto_insert = true,
       },
     },
+  },
 
-    -- Automatically display documentation for completion items.
-    documentation = {
-      auto_show = true,
-    },
+  -- Automatically display documentation for completion items.
+  documentation = {
+    auto_show = true,
   },
 
   -- Use the Lua matcher instead of a native binary.
