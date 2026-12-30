@@ -523,7 +523,9 @@ require("blink.cmp").setup({
 
   -- Use tab to iterate over suggestions
   keymap = {
-    preset = "super-tab",
+    preset = "default",
+    ["<Tab>"] = { "snippet_forward", "select_next", "fallback" },
+    ["<S-Tab>"] = { "snippet_backward", "select_prev", "fallback" },
   },
 
   completion = {
@@ -531,11 +533,8 @@ require("blink.cmp").setup({
     completion = {
       list = {
         selection = {
-          -- Preselect the first item, except while a snippet placeholder is active,
-          -- so Tab keeps jumping to the next placeholder
-          preselect = function(_ctx)
-            return not require("blink.cmp").snippet_active({ direction = 1 })
-          end,
+          preselect = false,
+          auto_insert = true,
         },
       },
     },
