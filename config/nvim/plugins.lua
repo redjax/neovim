@@ -517,11 +517,29 @@ vim.keymap.set("n", "<leader>xl", "<cmd>Trouble loclist toggle<CR>", {
 
 require("blink.cmp").setup({
   -- Use Blink's built-in default keybindings.
+  -- keymap = {
+  --   preset = "default",
+  -- },
+
+  -- Use tab to iterate over suggestions
   keymap = {
-    preset = "default",
+    preset = "super-tab",
   },
 
   completion = {
+    -- Make tab work predictably where there's a list of suggestions
+    completion = {
+      list = {
+        selection = {
+          -- Preselect the first item, except while a snippet placeholder is active,
+          -- so Tab keeps jumping to the next placeholder
+          preselect = function(_ctx)
+            return not require("blink.cmp").snippet_active({ direction = 1 })
+          end,
+        },
+      },
+    },
+
     -- Automatically display documentation for completion items.
     documentation = {
       auto_show = true,
