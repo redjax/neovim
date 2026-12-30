@@ -1422,6 +1422,23 @@ require("telescope").setup({
   },
 })
 
+-- Work around telescope-orgmode closing on already-opened picker.
+local tele_actions = require("telescope.actions")
+local tele_state = require("telescope.actions.state")
+local original_close = tele_actions.close
+
+tele_actions.close = setmetatable({}, {
+  __call = function(_, prompt_bufnr, ...)
+    if tele_state.get_current_picker(prompt_bufnr) == nil then
+      return
+    end
+
+    return original_close(prompt_bufnr, ...)
+  end,
+
+  __index = original_close,
+})
+
 require("telescope").load_extension("repo")
 
 -- Load Telescope's built-in search pickers.
@@ -1520,27 +1537,17 @@ vim.keymap.set("n", "<leader>sR", search_repositories, {
 })
 
 -- Configure Telescope's orgmode integration
--- require("telescope").load_extension("orgmode")
+require("telescope").load_extension("orgmode")
 
--- vim.keymap.set("n", "<leader>or", function()
---   require("telescope").extensions.orgmode.refile_heading()
--- end, {
---   desc = "Refile Org heading",
--- })
-
--- vim.keymap.set("n", "<leader>oh", function()
---   require("telescope").extensions.orgmode.search_headings()
--- end, {
---   desc = "Search Org headings",
--- })
-local tom = require("telescope-orgmode")
-tom.setup({ adapter = "telescope" })
-
-vim.keymap.set("n", "<leader>or", tom.refile_heading, {
+vim.keymap.set("n", "<leader>or", function()
+  require("telescope").extensions.orgmode.refile_heading()
+end, {
   desc = "Refile Org heading",
 })
 
-vim.keymap.set("n", "<leader>oh", tom.search_headings, {
+vim.keymap.set("n", "<leader>oh", function()
+  require("telescope").extensions.orgmode.search_headings()
+end, {
   desc = "Search Org headings",
 })
 
