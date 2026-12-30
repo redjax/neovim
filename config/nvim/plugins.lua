@@ -656,11 +656,22 @@ end, {
   desc = "Open Org projects",
 })
 
--- Open archive
-vim.keymap.set("n", "<leader>oA", function()
-  vim.cmd.edit(vim.fn.fnameescape(org_file("archive")))
+-- Search archives
+vim.keymap.set("n", "<leader>oz", function()
+  local org_dir = vim.fs.normalize(vim.env.ORGHOME or vim.fs.joinpath(vim.uv.os_homedir(), "org"))
+  local archives = vim.fn.glob(org_dir .. "/*_archive", false, true)
+
+  if #archives == 0 then
+    vim.notify("No Org archive files found", vim.log.levels.WARN)
+    return
+  end
+
+  require("telescope.builtin").live_grep({
+    prompt_title = "Org archives",
+    search_dirs = archives,
+  })
 end, {
-  desc = "Open Org archive",
+  desc = "Search Org archives",
 })
 
 -- Open today's journal entry, creating it if necessary.
