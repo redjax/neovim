@@ -517,15 +517,30 @@ vim.keymap.set("n", "<leader>xl", "<cmd>Trouble loclist toggle<CR>", {
 
 require("blink.cmp").setup({
   -- Use Blink's built-in default keybindings.
+  -- keymap = {
+  --   preset = "default",
+  -- },
+
+  -- Use tab to iterate over suggestions
   keymap = {
     preset = "default",
+    ["<Tab>"] = { "snippet_forward", "select_next", "fallback" },
+    ["<S-Tab>"] = { "snippet_backward", "select_prev", "fallback" },
   },
 
   completion = {
-    -- Automatically display documentation for completion items.
-    documentation = {
-      auto_show = true,
+    -- Make tab work predictably where there's a list of suggestions
+    list = {
+      selection = {
+        preselect = false,
+        auto_insert = true,
+      },
     },
+  },
+
+  -- Automatically display documentation for completion items.
+  documentation = {
+    auto_show = true,
   },
 
   -- Use the Lua matcher instead of a native binary.
@@ -621,7 +636,7 @@ require("orgmode").setup({
 })
 
 -- Open inbox
-vim.keymap.set("n", "<leader>oi", function()
+vim.keymap.set("n", "<leader>oI", function()
   vim.cmd.edit(vim.fn.fnameescape(org_file("refile")))
 end, {
   desc = "Open Org inbox",
@@ -1420,6 +1435,23 @@ require("telescope").setup({
       },
     },
   },
+})
+
+-- Work around telescope-orgmode closing on already-opened picker.
+local tele_actions = require("telescope.actions")
+local tele_state = require("telescope.actions.state")
+local original_close = tele_actions.close
+
+tele_actions.close = setmetatable({}, {
+  __call = function(_, prompt_bufnr, ...)
+    if tele_state.get_current_picker(prompt_bufnr) == nil then
+      return
+    end
+
+    return original_close(prompt_bufnr, ...)
+  end,
+
+  __index = original_close,
 })
 
 require("telescope").load_extension("repo")
