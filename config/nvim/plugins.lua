@@ -1520,17 +1520,27 @@ vim.keymap.set("n", "<leader>sR", search_repositories, {
 })
 
 -- Configure Telescope's orgmode integration
-require("telescope").load_extension("orgmode")
+-- require("telescope").load_extension("orgmode")
 
-vim.keymap.set("n", "<leader>or", function()
-  require("telescope").extensions.orgmode.refile_heading()
-end, {
+-- vim.keymap.set("n", "<leader>or", function()
+--   require("telescope").extensions.orgmode.refile_heading()
+-- end, {
+--   desc = "Refile Org heading",
+-- })
+
+-- vim.keymap.set("n", "<leader>oh", function()
+--   require("telescope").extensions.orgmode.search_headings()
+-- end, {
+--   desc = "Search Org headings",
+-- })
+local tom = require("telescope-orgmode")
+tom.setup({ adapter = "telescope" })
+
+vim.keymap.set("n", "<leader>or", tom.refile_heading, {
   desc = "Refile Org heading",
 })
 
-vim.keymap.set("n", "<leader>oh", function()
-  require("telescope").extensions.orgmode.search_headings()
-end, {
+vim.keymap.set("n", "<leader>oh", tom.search_headings, {
   desc = "Search Org headings",
 })
 
