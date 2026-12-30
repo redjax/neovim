@@ -621,7 +621,7 @@ require("orgmode").setup({
 })
 
 -- Open inbox
-vim.keymap.set("n", "<leader>oi", function()
+vim.keymap.set("n", "<leader>oI", function()
   vim.cmd.edit(vim.fn.fnameescape(org_file("refile")))
 end, {
   desc = "Open Org inbox",
