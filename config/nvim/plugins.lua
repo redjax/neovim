@@ -656,11 +656,15 @@ end, {
   desc = "Open Org projects",
 })
 
--- Open archive
-vim.keymap.set("n", "<leader>oA", function()
-  vim.cmd.edit(vim.fn.fnameescape(org_file("archive")))
+-- Search
+vim.keymap.set("n", "<leader>oz", function()
+  require("telescope.builtin").live_grep({
+    prompt_title = "Org archives",
+    search_dirs = { orghome },
+    glob_pattern = "*_archive",
+  })
 end, {
-  desc = "Open Org archive",
+  desc = "Search Org archives",
 })
 
 -- Open today's journal entry, creating it if necessary.
