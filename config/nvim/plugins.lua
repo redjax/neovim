@@ -656,6 +656,13 @@ end, {
   desc = "Open Org projects",
 })
 
+-- Open archive
+vim.keymap.set("n", "<leader>oA", function()
+  vim.cmd.edit(vim.fn.fnameescape(org_file("archive")))
+end, {
+  desc = "Open Org archive",
+})
+
 -- Open today's journal entry, creating it if necessary.
 vim.keymap.set("n", "<leader>oj", function()
   vim.cmd.edit(vim.fn.fnameescape(org_file("journal")))
