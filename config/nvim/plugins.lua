@@ -536,11 +536,11 @@ require("blink.cmp").setup({
         auto_insert = true,
       },
     },
-  },
 
-  -- Automatically display documentation for completion items.
-  documentation = {
-    auto_show = true,
+    -- Automatically display documentation for completion items.
+    documentation = {
+      auto_show = true,
+    },
   },
 
   -- Use the Lua matcher instead of a native binary.
